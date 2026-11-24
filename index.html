@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Time Tracker</title><link rel="stylesheet" href="style.css"></head><body>
+<header class="top"><div><h1>Time Tracker</h1><p class="sub">Track hours per project, see daily and project totals, export a timesheet. Data stays in this browser.</p></div><div class="actions noprint"><button class="ghost" id="exp">Export CSV</button></div></header>
+<main><div class="grid2">
+<section class="panel"><h2>Timer</h2><label>Project<input id="proj" maxlength="40" placeholder="e.g. Client website"></label><label>What are you doing (optional)<input id="what" maxlength="80"></label>
+<p style="font-size:2.2rem;font-weight:700;margin:.3rem 0" id="clock" role="timer">00:00:00</p><p class="err" id="err" role="alert" hidden></p>
+<div class="actions"><button class="btn" id="start">Start</button><button class="ghost" id="stop" disabled>Stop and save</button></div><p class="mut">A running timer survives closing the tab: it is based on the start time, not on a counter.</p></section>
+<section class="panel"><h2>Add time manually</h2><form id="mf" novalidate><label>Project<input id="mproj" maxlength="40"></label><div class="row"><label>Date<input type="date" id="mdate"></label><label>Hours<input id="mh" inputmode="decimal" placeholder="1.5"></label></div><p class="err" id="merr" role="alert" hidden></p><button class="btn" type="submit">Add entry</button></form></section></div>
+<section class="panel"><h2>Totals</h2><div class="row"><label>From<input type="date" id="from"></label><label>To<input type="date" id="to"></label></div><p id="sum" class="mut"></p><div class="tablewrap"><table><thead><tr><th>Project</th><th class="n">Hours</th></tr></thead><tbody id="byp"></tbody></table></div></section>
+<section class="panel"><h2>Log</h2><div class="tablewrap"><table><thead><tr><th>Date</th><th>Project</th><th>Note</th><th class="n">Hours</th><th></th></tr></thead><tbody id="rows"></tbody></table></div><p class="mut" id="empty" hidden>No entries in this range.</p></section></main>
+<footer>Local tool. Hours are rounded to 2 decimals.</footer>
+<script src="util.js"></script><script src="app.js"></script></body></html>
